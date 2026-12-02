@@ -1,0 +1,115 @@
+/* style.css — Word Tactics look: a felt board, chunky tiles, big readable type.
+   Everything is plain CSS: no fonts or images loaded from anywhere. */
+:root {
+  --ink: #f4efe4;
+  --ink-dim: #b9b2a0;
+  --board: #14524a;
+  --board-dark: #0d3833;
+  --tile: #f7f1dd;
+  --tile-ink: #22302c;
+  --you: #f2b705;
+  --you-dark: #8a6600;
+  --rival: #e4572e;
+  --rival-dark: #7e2a12;
+  --neutral: #cfc8b4;
+  --panel: #1d2b29;
+  --panel-line: #33514c;
+  --good: #7ddf8e;
+  --bad: #ff8a7a;
+  --accent: #2ec4b6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0b1f1c; color: var(--ink);
+  font-family: Verdana, Geneva, Tahoma, sans-serif; }
+#app { width: 1280px; margin: 0 auto; padding: 10px 22px 14px; }
+header { display: flex; align-items: baseline; gap: 18px; padding: 2px 4px 8px; }
+h1 { margin: 0; font-size: 40px; letter-spacing: 3px; color: var(--you);
+  text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+h1 .vs { color: var(--rival); }
+header .tagline { font-size: 17px; color: var(--ink-dim); }
+#layout { display: flex; gap: 22px; align-items: flex-start; }
+
+/* ---- the board ---- */
+#board-wrap { background: var(--board-dark); border: 4px solid #0a2a26;
+  border-radius: 14px; padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+#board { display: grid; grid-template-columns: repeat(9, 58px);
+  grid-template-rows: repeat(9, 58px); gap: 5px; }
+.cell { background: #1b6b60; border-radius: 7px; display: flex; align-items: center;
+  justify-content: center; font-size: 30px; font-weight: bold; color: var(--tile-ink);
+  cursor: pointer; position: relative; user-select: none; }
+.cell.empty { background: #1b6b60; }
+.cell.empty:hover { background: #247a6d; outline: 2px solid var(--accent); }
+.cell.anchor { outline: 3px solid var(--accent); outline-offset: -2px; }
+.cell.ghost { background: #ffe9a8; color: #6b5200; outline: 2px dashed var(--you); }
+.cell.filled { background: var(--tile); }
+.cell.owned-you { background: var(--you); }
+.cell.owned-rival { background: var(--rival); color: #fff; }
+.cell.owned-none { background: var(--neutral); }
+.cell.last { box-shadow: inset 0 0 0 3px #fff; }
+.cell .own-dot { position: absolute; right: 3px; bottom: 2px; font-size: 10px; }
+
+/* ---- side panel ---- */
+#side { flex: 1; min-width: 0; }
+.scoreboard { display: flex; gap: 12px; }
+.score-card { flex: 1; background: var(--panel); border: 2px solid var(--panel-line);
+  border-radius: 12px; padding: 10px 14px 12px; }
+.score-card.you { border-color: var(--you); }
+.score-card.rival { border-color: var(--rival); }
+.score-card .who { font-size: 19px; font-weight: bold; letter-spacing: 1px; }
+.score-card.you .who { color: var(--you); }
+.score-card.rival .who { color: var(--rival); }
+.score-card .points { font-size: 42px; font-weight: bold; line-height: 1.05; }
+.score-card .tiles { font-size: 17px; color: var(--ink-dim); }
+.score-card .tiles b { color: var(--ink); font-size: 20px; }
+#round-line { margin-top: 10px; font-size: 20px; font-weight: bold; color: var(--ink); }
+#message { margin-top: 10px; min-height: 64px; background: var(--panel);
+  border: 2px solid var(--panel-line); border-radius: 12px; padding: 10px 14px;
+  font-size: 21px; line-height: 1.3; }
+#message.good { border-color: var(--good); color: var(--good); }
+#message.bad { border-color: var(--bad); color: var(--bad); animation: shake .3s; }
+#message.info { color: var(--ink); }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+#preview { margin-top: 10px; font-size: 22px; min-height: 30px; }
+#preview .word { font-size: 30px; font-weight: bold; letter-spacing: 4px; color: var(--you); }
+#preview .pts { color: var(--good); font-weight: bold; }
+#rack-label { margin-top: 12px; font-size: 16px; color: var(--ink-dim); letter-spacing: 2px; }
+#rack { display: flex; gap: 8px; margin-top: 6px; }
+.rack-tile { width: 52px; height: 52px; background: var(--tile); color: var(--tile-ink);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: bold; box-shadow: 0 3px 0 rgba(0,0,0,.4); }
+.rack-tile.used { opacity: .25; }
+#controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+button { font-family: inherit; font-size: 19px; font-weight: bold; padding: 10px 16px;
+  border-radius: 10px; border: none; cursor: pointer; color: #10201d;
+  background: var(--accent); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+button:hover { filter: brightness(1.12); }
+button:disabled { opacity: .45; cursor: default; }
+button.ghost-btn { background: #2c423e; color: var(--ink); }
+button.warn-btn { background: var(--rival); color: #fff; }
+#last-moves { margin-top: 14px; font-size: 16px; color: var(--ink-dim); line-height: 1.55; }
+#last-moves b { color: var(--ink); }
+
+/* ---- overlays: how-to-play and end screens ---- */
+.overlay { position: fixed; inset: 0; background: rgba(6, 20, 18, .82);
+  display: flex; align-items: center; justify-content: center; z-index: 10; }
+.overlay.hidden { display: none; }
+.sheet { width: 860px; max-height: 92vh; overflow: auto; background: #14332e;
+  border: 3px solid var(--accent); border-radius: 18px; padding: 26px 34px 30px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.6); }
+.sheet h2 { margin: 0 0 6px; font-size: 44px; color: var(--you); letter-spacing: 2px; }
+.sheet h3 { margin: 18px 0 6px; font-size: 24px; color: var(--accent); }
+.sheet p, .sheet li { font-size: 20px; line-height: 1.45; }
+.sheet ul { margin: 4px 0; padding-left: 26px; }
+.sheet .big { font-size: 30px; font-weight: bold; }
+.sheet .you-t { color: var(--you); font-weight: bold; }
+.sheet .rival-t { color: var(--rival); font-weight: bold; }
+.sheet .keys { background: #0b1f1c; border-radius: 10px; padding: 12px 16px; }
+.sheet .keys code { background: var(--tile); color: var(--tile-ink);
+  border-radius: 5px; padding: 2px 8px; font-size: 19px; font-weight: bold; }
+.sheet .cta { margin-top: 22px; font-size: 22px; padding: 14px 26px; }
+#end-title.win { color: var(--you); }
+#end-title.lose { color: var(--rival); }
+.end-scores { display: flex; gap: 16px; margin-top: 14px; }
+.end-scores .score-card { flex: 1; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; }
